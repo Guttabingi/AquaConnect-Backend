@@ -3,7 +3,7 @@ const express = require('express');
 const cors = require('cors');
 
 const authRoutes = require('./routes/authRoutes');
-const { authenticateUser } = require('./middleware/authMiddleware');
+const { authenticateUser, authorizeRoles } = require('./middleware/authMiddleware');
 
 const app = express();
 
@@ -17,6 +17,18 @@ app.get('/', (req, res) => {
         message: 'Welcome to AquaConnect API!'
     });
 });
+// Admin-only test route
+app.get(
+    '/api/admin/test',
+    authenticateUser,
+    authorizeRoles('admin'),
+    (req, res) => {
+        res.json({
+            message: 'Welcome, admin! You have accessed an admin-only route.',
+            user: req.user
+        });
+    }
+);
 // Protected test route
 app.get('/api/protected', authenticateUser, (req, res) => {
     res.json({
