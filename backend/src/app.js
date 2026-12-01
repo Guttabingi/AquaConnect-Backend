@@ -3,6 +3,7 @@ const express = require('express');
 const cors = require('cors');
 
 const authRoutes = require('./routes/authRoutes');
+const customerRoutes = require('./routes/customerRoutes');
 const { authenticateUser, authorizeRoles } = require('./middleware/authMiddleware');
 
 const app = express();
@@ -39,6 +40,7 @@ app.get('/api/protected', authenticateUser, (req, res) => {
 
 // Authentication routes
 app.use('/api/auth', authRoutes);
+app.use('/api/customers', customerRoutes);
 
 
 module.exports = app;
