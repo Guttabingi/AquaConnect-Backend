@@ -1,9 +1,9 @@
 
-const express = require('express');
+import express from 'express';
 
-const { getMyProfile } = require('../controllers/customerController');
-const { authenticateUser } = require('../middleware/authMiddleware');
-const { authorizeRoles } = require('../middleware/roleMiddleware');
+import { getMyProfile } from '../controllers/customerController.js';
+import { authenticateUser } from '../middleware/authMiddleware.js';
+import { authorizeRoles } from '../middleware/roleMiddleware.js';
 
 const router = express.Router();
 
@@ -15,4 +15,4 @@ router.get(
     getMyProfile
 );
 
-module.exports = router;
+export default router;

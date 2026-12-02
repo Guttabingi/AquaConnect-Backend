@@ -1,8 +1,8 @@
 
-const jwt = require('jsonwebtoken');
+import jwt from 'jsonwebtoken';
 
 // Verify the JWT token
-const authenticateUser = (req, res, next) => {
+export const authenticateUser = (req, res, next) => {
     try {
         // Get the Authorization header
         const authHeader = req.headers.authorization;
@@ -37,8 +37,9 @@ const authenticateUser = (req, res, next) => {
         });
     }
 };
+
 // Check whether the logged-in user has an allowed role
-const authorizeRoles = (...allowedRoles) => {
+export const authorizeRoles = (...allowedRoles) => {
     return (req, res, next) => {
 
         // Check whether the user is authenticated
@@ -58,5 +59,3 @@ const authorizeRoles = (...allowedRoles) => {
         next();
     };
 };
-
-module.exports = { authenticateUser, authorizeRoles };

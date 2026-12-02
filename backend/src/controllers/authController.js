@@ -1,9 +1,10 @@
-const pool = require('../config/db');
-const bcrypt = require('bcryptjs');
-const jwt = require('jsonwebtoken');
+
+import pool from '../config/db.js';
+import bcrypt from 'bcryptjs';
+import jwt from 'jsonwebtoken';
 
 // Register a new customer
-const registerUser = async (req, res) => {
+export const registerUser = async (req, res) => {
     try {
         const { full_name, email, phone, password } = req.body;
 
@@ -82,7 +83,7 @@ const registerUser = async (req, res) => {
 };
 
 // Login an existing user
-const loginUser = async (req, res) => {
+export const loginUser = async (req, res) => {
     try {
         const { email, password } = req.body;
 
@@ -155,5 +156,3 @@ const loginUser = async (req, res) => {
         });
     }
 };
-
-module.exports = { registerUser, loginUser };

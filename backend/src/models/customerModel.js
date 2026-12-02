@@ -1,8 +1,8 @@
 
-const pool = require('../config/db');
+import pool from '../config/db.js';
 
 // Get a customer's profile using their user ID
-const getCustomerById = async (userId) => {
+export const getCustomerById = async (userId) => {
     const query = `
         SELECT
             id,
@@ -20,8 +20,4 @@ const getCustomerById = async (userId) => {
     const result = await pool.query(query, [userId]);
 
     return result.rows[0];
-};
-
-module.exports = {
-    getCustomerById
 };

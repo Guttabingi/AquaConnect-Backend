@@ -1,9 +1,8 @@
 
-
-const { getCustomerById } = require('../models/customerModel');
+import { getCustomerById } from '../models/customerModel.js';
 
 // Get the logged-in customer's profile
-const getMyProfile = async (req, res) => {
+export const getMyProfile = async (req, res) => {
     try {
         const customer = await getCustomerById(req.user.id);
 
@@ -25,8 +24,4 @@ const getMyProfile = async (req, res) => {
             message: 'An error occurred while retrieving your profile.'
         });
     }
-};
-
-module.exports = {
-    getMyProfile
 };

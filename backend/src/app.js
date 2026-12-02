@@ -1,10 +1,10 @@
 
-const express = require('express');
-const cors = require('cors');
+import express from 'express';
+import cors from 'cors';
 
-const authRoutes = require('./routes/authRoutes');
-const customerRoutes = require('./routes/customerRoutes');
-const { authenticateUser, authorizeRoles } = require('./middleware/authMiddleware');
+import authRoutes from './routes/authRoutes.js';
+import customerRoutes from './routes/customerRoutes.js';
+import { authenticateUser, authorizeRoles } from './middleware/authMiddleware.js';
 
 const app = express();
 
@@ -18,6 +18,7 @@ app.get('/', (req, res) => {
         message: 'Welcome to AquaConnect API!'
     });
 });
+
 // Admin-only test route
 app.get(
     '/api/admin/test',
@@ -30,6 +31,7 @@ app.get(
         });
     }
 );
+
 // Protected test route
 app.get('/api/protected', authenticateUser, (req, res) => {
     res.json({
@@ -42,5 +44,4 @@ app.get('/api/protected', authenticateUser, (req, res) => {
 app.use('/api/auth', authRoutes);
 app.use('/api/customers', customerRoutes);
 
-
-module.exports = app;
+export default app;

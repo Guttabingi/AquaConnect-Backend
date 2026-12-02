@@ -1,6 +1,6 @@
 
 // Check whether a user has permission to access a resource
-const authorizeRoles = (...allowedRoles) => {
+export const authorizeRoles = (...allowedRoles) => {
     return (req, res, next) => {
 
         // Check whether the user is authenticated
@@ -21,5 +21,3 @@ const authorizeRoles = (...allowedRoles) => {
         next();
     };
 };
-
-module.exports = { authorizeRoles };
