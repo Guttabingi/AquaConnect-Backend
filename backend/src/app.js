@@ -1,6 +1,10 @@
 
-const express = require('express');
-const cors = require('cors');
+import express from 'express';
+import cors from 'cors';
+
+import authRoutes from './routes/authRoutes.js';
+import customerRoutes from './routes/customerRoutes.js';
+import { authenticateUser, authorizeRoles } from './middleware/authMiddleware.js';
 
 const app = express();
 
@@ -15,4 +19,29 @@ app.get('/', (req, res) => {
     });
 });
 
-module.exports = app;
+// Admin-only test route
+app.get(
+    '/api/admin/test',
+    authenticateUser,
+    authorizeRoles('admin'),
+    (req, res) => {
+        res.json({
+            message: 'Welcome, admin! You have accessed an admin-only route.',
+            user: req.user
+        });
+    }
+);
+
+// Protected test route
+app.get('/api/protected', authenticateUser, (req, res) => {
+    res.json({
+        message: 'You have accessed a protected route!',
+        user: req.user
+    });
+});
+
+// Authentication routes
+app.use('/api/auth', authRoutes);
+app.use('/api/customers', customerRoutes);
+
+export default app;
