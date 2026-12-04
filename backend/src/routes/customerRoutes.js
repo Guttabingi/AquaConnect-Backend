@@ -1,13 +1,27 @@
 
 import express from 'express';
 
-import {getMyProfile, addAddress, getMyAddresses, editAddress,removeAddress } from '../controllers/customerController.js';
+import {
+    getMyProfile,
+    addAddress,
+    getMyAddresses,
+    editAddress,
+    removeAddress
+} from '../controllers/customerController.js';
+
+import {
+    placeOrder,
+    getMyOrders,
+    getMyOrderDetails,
+    cancelMyOrder
+} from '../controllers/orderController.js';
+
 import { authenticateUser } from '../middleware/authMiddleware.js';
 import { authorizeRoles } from '../middleware/roleMiddleware.js';
 
 const router = express.Router();
 
-// Get the logged-in customer's profile
+// Customer profile
 router.get(
     '/me',
     authenticateUser,
@@ -15,7 +29,7 @@ router.get(
     getMyProfile
 );
 
-// Add a new customer address
+// Customer addresses
 router.post(
     '/addresses',
     authenticateUser,
@@ -23,7 +37,6 @@ router.post(
     addAddress
 );
 
-// Get all addresses belonging to the logged-in customer
 router.get(
     '/addresses',
     authenticateUser,
@@ -31,7 +44,6 @@ router.get(
     getMyAddresses
 );
 
-// Update a customer's address
 router.put(
     '/addresses/:addressId',
     authenticateUser,
@@ -39,12 +51,40 @@ router.put(
     editAddress
 );
 
-// Delete a customer's address
 router.delete(
     '/addresses/:addressId',
     authenticateUser,
     authorizeRoles('customer'),
     removeAddress
+);
+
+// Customer orders
+router.post(
+    '/orders',
+    authenticateUser,
+    authorizeRoles('customer'),
+    placeOrder
+);
+
+router.get(
+    '/orders',
+    authenticateUser,
+    authorizeRoles('customer'),
+    getMyOrders
+);
+
+router.get(
+    '/orders/:orderId',
+    authenticateUser,
+    authorizeRoles('customer'),
+    getMyOrderDetails
+);
+
+router.patch(
+    '/orders/:orderId/cancel',
+    authenticateUser,
+    authorizeRoles('customer'),
+    cancelMyOrder
 );
 
 export default router;
