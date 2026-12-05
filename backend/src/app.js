@@ -2,9 +2,12 @@
 import express from 'express';
 import cors from 'cors';
 
+import marketplaceRoutes from './routes/marketplaceRoutes.js';
 import authRoutes from './routes/authRoutes.js';
 import customerRoutes from './routes/customerRoutes.js';
+import supplierRoutes from './routes/supplierRoutes.js';
 import { authenticateUser, authorizeRoles } from './middleware/authMiddleware.js';
+
 
 const app = express();
 
@@ -43,5 +46,7 @@ app.get('/api/protected', authenticateUser, (req, res) => {
 // Authentication routes
 app.use('/api/auth', authRoutes);
 app.use('/api/customers', customerRoutes);
+app.use('/api/suppliers', supplierRoutes);
+app.use('/api/marketplace', marketplaceRoutes);
 
 export default app;
