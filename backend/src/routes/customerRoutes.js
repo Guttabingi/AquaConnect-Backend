@@ -1,21 +1,7 @@
 
 import express from 'express';
 
-import {
-    getMyProfile,
-    addAddress,
-    getMyAddresses,
-    editAddress,
-    removeAddress
-} from '../controllers/customerController.js';
-
-import {
-    placeOrder,
-    getMyOrders,
-    getMyOrderDetails,
-    cancelMyOrder
-} from '../controllers/orderController.js';
-
+import {getMyProfile,  editMyProfile, changeMyPassword, addAddress, getMyAddresses, editAddress,removeAddress } from '../controllers/customerController.js';
 import { authenticateUser } from '../middleware/authMiddleware.js';
 import { authorizeRoles } from '../middleware/roleMiddleware.js';
 
@@ -29,7 +15,23 @@ router.get(
     getMyProfile
 );
 
-// Customer addresses
+// Update the logged-in customer's profile
+router.put(
+    '/me',
+    authenticateUser,
+    authorizeRoles('customer'),
+    editMyProfile
+);
+
+// Change the logged-in customer's password
+router.put(
+    '/change-password',
+    authenticateUser,
+    authorizeRoles('customer'),
+    changeMyPassword
+);
+
+// Add a new customer address
 router.post(
     '/addresses',
     authenticateUser,
