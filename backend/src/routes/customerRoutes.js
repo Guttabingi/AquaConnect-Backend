@@ -4,6 +4,7 @@ import express from 'express';
 import {getMyProfile,  editMyProfile, changeMyPassword, addAddress, getMyAddresses, editAddress,removeAddress } from '../controllers/customerController.js';
 import { authenticateUser } from '../middleware/authMiddleware.js';
 import { authorizeRoles } from '../middleware/roleMiddleware.js';
+import {placeOrder, getMyOrders, getMyOrderDetails, cancelMyOrder} from '../controllers/orderController.js';
 
 const router = express.Router();
 
