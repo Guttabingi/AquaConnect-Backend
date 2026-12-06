@@ -268,7 +268,7 @@ export const resendVerificationEmail = async (req, res) => {
         });
 
     } catch (error) {
-        console.error('Resend verification error:', error.message);
+        console.error('Resend verification error:', error);
 
         return res.status(500).json({
             message: 'Unable to send a verification code. Please try again.'
