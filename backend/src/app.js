@@ -8,8 +8,7 @@ import customerRoutes from './routes/customerRoutes.js';
 import supplierRoutes from './routes/supplierRoutes.js';
 import { authenticateUser, authorizeRoles } from './middleware/authMiddleware.js';
 import supplierOrderRoutes from './routes/supplierOrderRoutes.js';
-import supplierVerificationRoutes from './routes/supplierVerificationRoutes.js';
-import adminSupplierRoutes from './routes/adminSupplierRoutes.js';
+
 
 const app = express();
 
@@ -51,7 +50,5 @@ app.use('/api/customers', customerRoutes);
 app.use('/api/suppliers', supplierRoutes);
 app.use('/api/marketplace', marketplaceRoutes);
 app.use('/api/suppliers/orders', supplierOrderRoutes);
-app.use('/api/suppliers/verification', supplierVerificationRoutes);
-app.use('/api/admin/suppliers', adminSupplierRoutes);
 
 export default app;
