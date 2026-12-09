@@ -10,7 +10,9 @@ import { authenticateUser, authorizeRoles } from './middleware/authMiddleware.js
 import supplierOrderRoutes from './routes/supplierOrderRoutes.js';
 import supplierVerificationRoutes from './routes/supplierVerificationRoutes.js';
 import adminSupplierRoutes from './routes/adminSupplierRoutes.js';
-
+import referenceDataRoutes from './routes/referenceDataRoutes.js';
+import adminReferenceRoutes from './routes/adminReferenceRoutes.js';
+import serviceAreaRoutes from './routes/serviceAreaRoutes.js';
 const app = express();
 
 // Middleware
@@ -53,5 +55,10 @@ app.use('/api/marketplace', marketplaceRoutes);
 app.use('/api/suppliers/orders', supplierOrderRoutes);
 app.use('/api/suppliers/verification', supplierVerificationRoutes);
 app.use('/api/admin/suppliers', adminSupplierRoutes);
+app.use('/api/reference', referenceDataRoutes);
+app.use('/api/suppliers/me/service-areas', serviceAreaRoutes);
 
+app.use('/api/admin/suppliers', adminSupplierRoutes);
+app.use('/api/admin', adminReferenceRoutes);                  
+app.use('/api', referenceDataRoutes);                            
 export default app;
