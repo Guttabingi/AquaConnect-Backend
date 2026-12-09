@@ -11,6 +11,10 @@ import {
     removeAddress
 } from '../controllers/customerController.js';
 
+import { getMyOrderTracking } from '../controllers/orderTrackingController.js';
+import { submitOrderReview, getMyOrderReview } from '../controllers/orderReviewController.js';
+import { selectPaymentMethod, getMyOrderPayment } from '../controllers/paymentController.js';
+import { addFavorite, getMyFavorites, removeFavorite } from '../controllers/favoriteController.js';
 import { authenticateUser } from '../middleware/authMiddleware.js';
 import { authorizeRoles } from '../middleware/roleMiddleware.js';
 
@@ -370,5 +374,258 @@ router.get('/orders/:orderId', authenticateUser, authorizeRoles('customer'), get
  *         description: Order not found
  */
 router.patch('/orders/:orderId/cancel', authenticateUser, authorizeRoles('customer'), cancelMyOrder);
+
+
+/**
+ * @swagger
+ * /api/customers/orders/{orderId}/tracking:
+ *   get:
+ *     summary: Get delivery tracking history for a customer order
+ *     tags: [Customer Orders]
+ *     security:
+ *       - bearerAuth: []
+ *     parameters:
+ *       - in: path
+ *         name: orderId
+ *         required: true
+ *         schema:
+ *           type: string
+ *           format: uuid
+ *     responses:
+ *       200:
+ *         description: Order tracking retrieved successfully
+ *       404:
+ *         description: Order not found
+ *       500:
+ *         description: Failed to retrieve tracking information
+ */
+router.get(
+    '/orders/:orderId/tracking',
+    authenticateUser,
+    authorizeRoles('customer'),
+    getMyOrderTracking
+);
+
+
+/**
+ * @swagger
+ * /api/customers/orders/{orderId}/reviews:
+ *   post:
+ *     summary: Submit a rating and review for a delivered order
+ *     tags: [Order Reviews]
+ *     security:
+ *       - bearerAuth: []
+ *     parameters:
+ *       - in: path
+ *         name: orderId
+ *         required: true
+ *         schema:
+ *           type: string
+ *           format: uuid
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             required:
+ *               - rating
+ *             properties:
+ *               rating:
+ *                 type: integer
+ *                 minimum: 1
+ *                 maximum: 5
+ *                 example: 5
+ *               comment:
+ *                 type: string
+ *                 example: Excellent delivery service.
+ *     responses:
+ *       201:
+ *         description: Review submitted successfully
+ *       400:
+ *         description: Invalid rating or order not delivered
+ *       404:
+ *         description: Order not found
+ *       409:
+ *         description: Order already reviewed
+ *   get:
+ *     summary: Get the customer's review for an order
+ *     tags: [Order Reviews]
+ *     security:
+ *       - bearerAuth: []
+ *     parameters:
+ *       - in: path
+ *         name: orderId
+ *         required: true
+ *         schema:
+ *           type: string
+ *           format: uuid
+ *     responses:
+ *       200:
+ *         description: Review retrieved successfully
+ *       500:
+ *         description: Failed to retrieve review
+ */
+router.post(
+    '/orders/:orderId/reviews',
+    authenticateUser,
+    authorizeRoles('customer'),
+    submitOrderReview
+);
+
+router.get(
+    '/orders/:orderId/reviews',
+    authenticateUser,
+    authorizeRoles('customer'),
+    getMyOrderReview
+);
+
+
+/**
+ * @swagger
+ * /api/customers/orders/{orderId}/payment:
+ *   post:
+ *     summary: Select a payment method for an order
+ *     tags: [Payments]
+ *     security:
+ *       - bearerAuth: []
+ *     parameters:
+ *       - in: path
+ *         name: orderId
+ *         required: true
+ *         schema:
+ *           type: string
+ *           format: uuid
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             required:
+ *               - payment_method
+ *             properties:
+ *               payment_method:
+ *                 type: string
+ *                 enum: [cash_on_delivery, mobile_money, card]
+ *     responses:
+ *       201:
+ *         description: Payment method saved
+ *       400:
+ *         description: Invalid method or cancelled order
+ *       404:
+ *         description: Order not found
+ *       409:
+ *         description: Payment already processed
+ *   get:
+ *     summary: Get payment details for an order
+ *     tags: [Payments]
+ *     security:
+ *       - bearerAuth: []
+ *     parameters:
+ *       - in: path
+ *         name: orderId
+ *         required: true
+ *         schema:
+ *           type: string
+ *           format: uuid
+ *     responses:
+ *       200:
+ *         description: Payment details retrieved successfully
+ *       500:
+ *         description: Failed to retrieve payment details
+ */
+router.post(
+    '/orders/:orderId/payment',
+    authenticateUser,
+    authorizeRoles('customer'),
+    selectPaymentMethod
+);
+
+router.get(
+    '/orders/:orderId/payment',
+    authenticateUser,
+    authorizeRoles('customer'),
+    getMyOrderPayment
+);
+
+
+/**
+ * @swagger
+ * /api/customers/favorites/suppliers:
+ *   post:
+ *     summary: Add a verified supplier to customer favourites
+ *     tags: [Favourites]
+ *     security:
+ *       - bearerAuth: []
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             required:
+ *               - supplier_id
+ *             properties:
+ *               supplier_id:
+ *                 type: string
+ *                 format: uuid
+ *     responses:
+ *       201:
+ *         description: Supplier added to favourites
+ *       404:
+ *         description: Verified supplier not found
+ *       409:
+ *         description: Supplier already favourited
+ *   get:
+ *     summary: Get the customer's favourite suppliers
+ *     tags: [Favourites]
+ *     security:
+ *       - bearerAuth: []
+ *     responses:
+ *       200:
+ *         description: Favourite suppliers retrieved successfully
+ */
+router.post(
+    '/favorites/suppliers',
+    authenticateUser,
+    authorizeRoles('customer'),
+    addFavorite
+);
+
+router.get(
+    '/favorites/suppliers',
+    authenticateUser,
+    authorizeRoles('customer'),
+    getMyFavorites
+);
+
+/**
+ * @swagger
+ * /api/customers/favorites/suppliers/{supplierId}:
+ *   delete:
+ *     summary: Remove a supplier from customer favourites
+ *     tags: [Favourites]
+ *     security:
+ *       - bearerAuth: []
+ *     parameters:
+ *       - in: path
+ *         name: supplierId
+ *         required: true
+ *         schema:
+ *           type: string
+ *           format: uuid
+ *     responses:
+ *       200:
+ *         description: Supplier removed from favourites
+ *       404:
+ *         description: Favourite supplier not found
+ */
+router.delete(
+    '/favorites/suppliers/:supplierId',
+    authenticateUser,
+    authorizeRoles('customer'),
+    removeFavorite
+);
 
 export default router;

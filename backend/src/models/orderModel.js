@@ -138,6 +138,19 @@ export const createCustomerOrder = async (customerId, addressId, items) => {
             );
         }
 
+        // 8. Record the initial order status for delivery tracking
+        await client.query(
+            `INSERT INTO order_status_history
+                (order_id, status, note, updated_by)
+             VALUES ($1, $2, $3, $4)`,
+            [
+                order.id,
+                'pending',
+                'Order placed successfully.',
+                customerId
+            ]
+        );
+
         await client.query('COMMIT');
 
         return {

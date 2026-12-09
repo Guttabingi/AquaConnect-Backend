@@ -1,4 +1,4 @@
-
+﻿
 import pool from '../config/db.js';
 
 // Get all orders belonging to the logged-in supplier
@@ -86,18 +86,51 @@ export const getSupplierOrderById = async (userId, orderId) => {
     return result.rows[0];
 };
 
-// Update an order's status
+// Update an order's status and save tracking history
 export const updateSupplierOrderStatus = async (userId, orderId, newStatus) => {
-    const result = await pool.query(
-        `UPDATE orders o
-        SET status = $1, updated_at = CURRENT_TIMESTAMP
-        FROM supplier_profiles s
-        WHERE o.supplier_id = s.id
-        AND s.user_id = $2
-        AND o.id = $3
-        RETURNING o.*`,
-        [newStatus, userId, orderId]
-    );
+    const client = await pool.connect();
 
-    return result.rows[0];
+    try {
+        await client.query('BEGIN');
+
+        const result = await client.query(
+            `UPDATE orders o
+             SET status = $1,
+                 updated_at = CURRENT_TIMESTAMP
+             FROM supplier_profiles s
+             WHERE s.id = o.supplier_id
+               AND s.user_id = $2
+               AND o.id = $3
+             RETURNING o.*`,
+            [newStatus, userId, orderId]
+        );
+
+        if (result.rows.length === 0) {
+            await client.query('ROLLBACK');
+            return null;
+        }
+
+        await client.query(
+            `INSERT INTO order_status_history
+                (order_id, status, note, updated_by)
+             VALUES ($1, $2, $3, $4)`,
+            [
+                orderId,
+                newStatus,
+                `Order status updated to ${newStatus}.`,
+                userId
+            ]
+        );
+
+        await client.query('COMMIT');
+
+        return result.rows[0];
+
+    } catch (error) {
+        await client.query('ROLLBACK');
+        throw error;
+
+    } finally {
+        client.release();
+    }
 };
