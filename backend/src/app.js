@@ -48,17 +48,25 @@ app.get('/api/protected', authenticateUser, (req, res) => {
 });
 
 // Authentication routes
+// Authentication and user routes
 app.use('/api/auth', authRoutes);
 app.use('/api/customers', customerRoutes);
 app.use('/api/suppliers', supplierRoutes);
+
+// Marketplace routes
 app.use('/api/marketplace', marketplaceRoutes);
+
+// Supplier routes
 app.use('/api/suppliers/orders', supplierOrderRoutes);
 app.use('/api/suppliers/verification', supplierVerificationRoutes);
-app.use('/api/admin/suppliers', adminSupplierRoutes);
-app.use('/api/reference', referenceDataRoutes);
 app.use('/api/suppliers/me/service-areas', serviceAreaRoutes);
 
+// Admin routes
 app.use('/api/admin/suppliers', adminSupplierRoutes);
-app.use('/api/admin', adminReferenceRoutes);                  
-app.use('/api', referenceDataRoutes);                            
+app.use('/api/admin', adminReferenceRoutes);
+
+// Reference data routes
+app.use('/api/reference', referenceDataRoutes);
+app.use('/api', referenceDataRoutes);
+
 export default app;

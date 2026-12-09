@@ -1,3 +1,5 @@
+import { authenticateUser } from '../middleware/authMiddleware.js';
+import { handleUpload } from '../middleware/uploadMiddleware.js';
 import fs from 'fs';
 import {
     findSupplierByUserId,
